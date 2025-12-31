@@ -66,7 +66,8 @@ class MicrowaveRAG:
         #  1. Create Text loader:
         #       - file_path is `microwave_manual.txt`
         #       - encoding is `utf-8`
-        loader = TextLoader(file_path="microwave_manual.txt", encoding="utf-8")
+        file_path = os.path.join(os.path.dirname(__file__), "microwave_manual.txt")
+        loader = TextLoader(file_path=file_path, encoding="utf-8")
         #  2. Load documents with loader
         documents = loader.load()
         #  3. Create RecursiveCharacterTextSplitter with
@@ -109,7 +110,7 @@ class MicrowaveRAG:
         #       - query=query
         #       - k=k
         #       - score_threshold=score
-        results = self.vectorstore.similarity_search_with_score(
+        results = self.vectorstore.similarity_search_with_relevance_scores(
             query=query,
             k=k,
             score_threshold=score
@@ -150,7 +151,7 @@ class MicrowaveRAG:
             HumanMessage(content=augmented_prompt)
         ]
         #  2. Invoke llm client with messages
-        response = self.llm_client.invoke(messages=messages)
+        response = self.llm_client.invoke(input=messages)
         #  3. print response content
         print(response.content)
         #  4. Return response content
